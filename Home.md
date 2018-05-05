@@ -1,6 +1,5 @@
-# Wiki
-
-No More than a C build system for clang, gcc and msvc.
+Cooking
+======
 
 
 * [Configuration](#configuration)
@@ -10,11 +9,15 @@ No More than a C build system for clang, gcc and msvc.
   * [New a Skeleton](#new-a-skeleton)
   * [Configure existing one](#configure-existing-one)
   * [Build and Test](#build-and-test)
+  * [Multiple Targets](#multiple-targets)
+  * [Multiple Projects](#multiple-projects)
 * [Feature Testing](#feature-testing)
   * [Compiler Feature Testing](#compiler-feature-testing)
   * [Compiler Switch Testing](#compiler-switch-testing)
   * [OS Feature Testing](#os-feature-testing)
-  
+* [Tips](#tips)
+
+
 
 ## Configuration
 
@@ -116,8 +119,6 @@ Configuration summary
   has= .
 ```
 
-Add a _c.c_ source file into _src/_.
-
 
 ### Configure existing one
 
@@ -136,9 +137,45 @@ $ ./configure --src-dir=<source-directory>
 $ ./configure
 
 $ make
+
+$ make test
+
 ```
 
 Following the prompt of __configure__ and __make__, change the _options_ of __configure__ or modify _src/Makefile_.
+
+### Multiple Targets
+
+Suppose project P has A and B two targets, one is a _Executable_, the other is a _Library_
+
+```sh
+$ ./configure --has-A --has-B
+
+```
+
+### Multiple Projects
+
+All projects can use only one Nore.
+
+Suppose there are A, B and C projects, those projects use one Nore clone.
+
+```sh
+# clone Nore in a directory, annoted as <Nore>
+
+# in A project directory:
+$ cd <A>
+$ <Nore>/bootstrap.sh
+
+# in B project directory:
+$ cd <B>
+$ <Nore>/bootstrap.sh
+
+# in C project directory:
+$ cd <C>
+$ <Nore>/bootstrap.sh
+
+```
+
 
 ## Feature Testing
 
@@ -218,4 +255,34 @@ case $NM_SYSTEM in
 	  ;;
 esac
 
+```
+
+## Tips
+
+Nore will generate some auxiliary files, you can find those files via __where__ command.
+
+```sh
+$ ./configure where
+
+```
+
+
+```sh
+# in your C application directory
+#
+$ ./configure upgrade
+
+```
+
+
+Troubleshotting is more easier than other ones, because all just Makefile and shell scripts. And Nore provides a command for debugging purpose.
+
+```sh
+# debug command for debugging Nore's shell script
+#
+$ ./configure debug
+
+# make debugging options: --just-print --print-data-base --warn-undefined-variables
+#
+$ make --just-print
 ```
